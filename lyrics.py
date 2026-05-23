@@ -975,15 +975,14 @@ def _listen_quit():
 # ═══════════════════════════════════════════════
 
 BANNER = r"""
-  ██╗  ██╗ █████╗ ██████╗  █████╗  ██████╗ ██╗  ██╗███████╗
-  ██║ ██╔╝██╔══██╗██╔══██╗██╔══██╗██╔═══██╗██║ ██╔╝██╔════╝
-  █████╔╝ ███████║██████╔╝███████║██║   ██║█████╔╝ █████╗  
-  ██╔═██╗ ██╔══██║██╔══██╗██╔══██║██║   ██║██╔═██╗ ██╔══╝  
-  ██║  ██╗██║  ██║██║  ██║██║  ██║╚██████╔╝██║  ██╗███████╗
-  ╚═╝  ╚═╝╚═╝  ╚═╝╚═╝  ╚═╝╚═╝  ╚═╝ ╚═════╝ ╚═╝  ╚═╝╚══════╝
-             S Y N C  //  terminal  karaoke  v1.0
+  _               _      _ _
+ | |    _   _ _ _(_) ___| (_)
+ | |   | | | | '__| |/ __| | |
+ | |___| |_| | |  | | (__| | |
+ |_____|\__, |_|  |_|\___|_|_|
+        |___/
+          L Y R I C L I  //  lyrics sync  v1.0
 """
-
 
 def print_banner():
     console.print(f"[bold {C_PRIMARY}]{BANNER}[/]")
@@ -1234,7 +1233,7 @@ def run_lyrics(
 
 def main():
     parser = argparse.ArgumentParser(
-        description="Karaoke sincronizado en terminal  //  powered by lrclib.net",
+        description="LyriCLI sincronizado en terminal  //  powered by lrclib.net",
         formatter_class=argparse.RawDescriptionHelpFormatter,
         epilog=f"""
 Modos de uso:
@@ -1250,9 +1249,9 @@ Modos de uso:
     parser.add_argument("--title",    type=str, default="", help="Título")
     parser.add_argument("--album",    type=str, default="", help="Álbum (opcional)")
     parser.add_argument("--offset",   type=float, default=0.35, help="Ajuste de sincronizacion en segundos; positivo adelanta la letra")
-    parser.add_argument("--font",     type=str, default="small", choices=sorted(FONT_PRESETS.keys()), help="Tipografia del karaoke")
+    parser.add_argument("--font",     type=str, default="ansi_regular", choices=sorted(FONT_PRESETS.keys()), help="Tipografia del karaoke")
     parser.add_argument("--list-fonts", action="store_true", help="Mostrar tipografias disponibles y salir")
-    parser.add_argument("--color-follow", action="store_true", help="Activar seguimiento de letra en verde")
+    parser.add_argument("--color-follow", action="store_true", default=True, help="Activar seguimiento de letra en verde")
     parser.add_argument("--fill-ratio", type=float, default=0.75, help="Porcentaje del intervalo usado para rellenar cada linea; 0.75 completa antes del siguiente verso")
     parser.add_argument("--line-preroll", type=float, default=0.35, help="Segundos antes para mostrar la siguiente linea")
     args = parser.parse_args()

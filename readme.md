@@ -92,9 +92,9 @@ python lyrics.py --simulate
 | `--title` | Título de la canción | — |
 | `--album` | Álbum (opcional, mejora la búsqueda) | — |
 | `--offset` | Ajuste de sincronización en segundos | `0.35` |
-| `--font` | Tipografía del karaoke | `small` |
+| `--font` | Tipografía del karaoke | `ansi_regular` |
 | `--list-fonts` | Muestra las tipografías disponibles | — |
-| `--color-follow` | Activa seguimiento de letra en verde | — |
+| `--color-follow` | Seguimiento de letra en verde | Activado |
 | `--fill-ratio` | Porcentaje del intervalo para rellenar cada línea | `0.75` |
 | `--line-preroll` | Segundos antes para mostrar la siguiente línea | `0.35` |
 
