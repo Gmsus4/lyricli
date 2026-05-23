@@ -10,7 +10,7 @@ Uso:
     python3 lyrics_sync.py --manual     # entrada manual de artista/canción
 
 Requiere:
-    pip install requests rich
+    pip install requests rich pyfiglet
     pip install winrt-Windows.Media.Control  # Windows
     pip install winrt-Windows.Foundation winrt-Windows.Foundation.Collections  # Windows
     pip install dbus-python mutagen    # Linux/MPRIS
@@ -25,8 +25,6 @@ import os
 import signal
 import asyncio
 import platform
-import subprocess
-from functools import lru_cache
 from typing import Optional
 
 import requests
@@ -284,52 +282,6 @@ def fit_ascii_frame(frame: list[str], max_width: int, max_height: int) -> list[s
         lines = compressed
 
     return trim_ascii_frame(lines)
-
-ANSI_PATTERN = re.compile(r"\x1b\[[0-9;]*m")
-CFONTS_NODE_SCRIPT = """
-const cfonts = require('cfonts');
-const text = process.argv.slice(1).join(' ');
-const out = cfonts.render(text, {
-  font: 'slick',
-  align: 'left',
-  colors: ['white'],
-  background: 'transparent',
-  letterSpacing: 0,
-  lineHeight: 0,
-  space: false,
-  gradient: false,
-  env: 'node'
-});
-process.stdout.write(out.string);
-"""
-
-
-@lru_cache(maxsize=256)
-def render_cfont(text: str) -> tuple[str, ...]:
-    """Renderiza texto con cfonts y cachea el resultado para no trabar el loop."""
-    if not text:
-        return ("",)
-    try:
-        result = subprocess.run(
-            ["node", "-e", CFONTS_NODE_SCRIPT, text],
-            cwd=os.path.dirname(os.path.abspath(__file__)),
-            capture_output=True,
-            text=True,
-            encoding="utf-8",
-            timeout=2,
-        )
-        if result.returncode == 0 and result.stdout.strip():
-            cleaned = ANSI_PATTERN.sub("", result.stdout).rstrip("\n")
-            lines = cleaned.splitlines()
-            while lines and not lines[0].strip():
-                lines.pop(0)
-            while lines and not lines[-1].strip():
-                lines.pop()
-            return tuple(lines)
-    except Exception:
-        pass
-    return (text.upper(),)
-
 
 # ═══════════════════════════════════════════════
 #  UTILIDADES DE TIEMPO

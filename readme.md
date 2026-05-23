@@ -27,7 +27,6 @@ LyriCLI detecta automáticamente la canción que está sonando en tu computadora
 ## Requisitos
 
 - Python 3.8+
-- Node.js (para el banner con `cfonts`)
 
 ---
 
@@ -43,7 +42,7 @@ cd lyricli
 ### 2. Instala las dependencias base
 
 ```bash
-pip install requests rich
+pip install requests rich pyfiglet
 ```
 
 ### 3. Instala las dependencias según tu sistema operativo
@@ -58,14 +57,6 @@ pip install winrt-Windows.Foundation winrt-Windows.Foundation.Collections
 ```bash
 pip install dbus-python mutagen
 ```
-
-### 4. Instala las dependencias de Node
-
-```bash
-npm install
-```
-
----
 
 ## Uso
 
@@ -140,8 +131,7 @@ python lyrics.py --font doom
 |---|---|
 | `requests` | Consultas a la API de lrclib.net |
 | `rich` | Renderizado en terminal |
-| `pyfiglet` | Tipografía ASCII grande (opcional) |
-| `cfonts` | Banner del título (Node.js) |
+| `pyfiglet` | Tipografía ASCII grande |
 | `winrt` / `winsdk` | Detección de reproductor en Windows |
 | `dbus-python` | Detección de reproductor en Linux (MPRIS) |
 
